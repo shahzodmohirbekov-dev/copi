@@ -1,0 +1,175 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:#0b0f13;
+  color:#fff;
+  font-family:Inter, Roboto, Arial, sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  justify-content:center;
+  padding:20px 12px;
+}
+
+/* centered narrow frame — точь в точь мобильная колонка */
+.page-bg{width:100%;display:flex;justify-content:center}
+.frame{
+  width:320px;                /* ширина как на макете */
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+/* HEADER */
+.site-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{display:flex;gap:10px;align-items:center}
+.logo-mark{
+  width:34px;height:34px;border-radius:6px;
+  background:linear-gradient(135deg,#071a24,#061116);
+  color:#03c0ff;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:13px;box-shadow:inset 0 -6px 14px rgba(255,255,255,0.02);
+}
+.logo-text{font-weight:700;letter-spacing:0.12em;font-size:13px}
+.btn-cta{
+  display:inline-block;background:linear-gradient(180deg,#03c0ff,#00a7e6);
+  color:#002;padding:8px 10px;border-radius:10px;text-decoration:none;font-weight:700;font-size:12px;
+}
+
+/* HERO — панель + текст, текст расположен внизу слева */
+.hero{position:relative;display:flex;flex-direction:column;gap:10px}
+.hero-panel{
+  height:220px;
+  border-radius:12px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 6px),
+    linear-gradient(180deg,#0c1116,#071018);
+  box-shadow:0 8px 30px rgba(0,0,0,0.6), inset 0 8px 30px rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.02);
+}
+/* контейнер с текстом — располагаем поверх панели и прижимаем к низу слева */
+.hero-content{
+  margin-top:-70px; /* поднимает блок в область панели */
+  padding:0 12px 20px 12px; /* большой нижний отступ чтобы текст был низко */
+  display:flex;flex-direction:column;align-items:flex-start;text-align:left;
+}
+.hero-title{
+  font-size:20px;letter-spacing:0.08em;font-weight:800;margin-bottom:6px;
+}
+.hero-sub{color:#9aa4ad;font-size:13px;margin:0}
+
+/* секции */
+.section{padding:0 0}
+.sec-title{font-size:15px;font-weight:700;margin:6px 12px;}
+.sec-desc{color:#9aa4ad;font-size:13px;margin:6px 12px 0 12px}
+
+/* карточки характеристик */
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.card{
+  background:linear-gradient(180deg,#0f1418,#071018);
+  border-radius:10px;padding:12px;min-height:78px;border:1px solid rgba(255,255,255,0.02);
+  display:flex;flex-direction:column;justify-content:flex-end;gap:8px;
+}
+.card .icon{display:none}
+.icon{
+  width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,0.02);
+  display:flex;align-items:center;justify-content:center;color:#03c0ff;font-weight:700;
+}
+.card-title{font-size:13px}
+.card.big{grid-column:1/-1;min-height:110px;display:flex;align-items:flex-end;padding:14px}
+.big-text{font-size:13px}
+
+/* карта */
+.map-card{padding:12px}
+.map-visual{
+  height:86px;border-radius:10px;background:
+  radial-gradient(circle at 20% 30%, rgba(3,192,255,0.08), transparent 6%),
+  radial-gradient(circle at 70% 60%, rgba(3,192,255,0.04), transparent 6%),
+  linear-gradient(180deg,#061014,#041012);
+  border:1px dashed rgba(255,255,255,0.03);
+}
+.address{color:#9aa4ad;font-size:13px;margin-top:8px}
+
+/* телефонная панель — светло-голубая */
+.phone-panel{
+  margin:12px;padding:14px;border-radius:12px;background:linear-gradient(180deg,#03c0ff,#00a7e6);
+  color:#002;font-weight:700;display:flex;flex-direction:column;gap:10px;
+}
+.phone-title{font-size:14px}
+.phones{display:flex;flex-direction:column;gap:6px}
+.phone{color:#002;text-decoration:none;font-weight:700}
+.call-btn{align-self:center;margin-top:6px;padding:10px 18px;border-radius:999px;background:linear-gradient(180deg,#009fe0,#00c6ff);color:#002;text-decoration:none;font-weight:800}
+
+/* footer */
+.site-footer{font-size:12px;color:#9aa4ad;text-align:center;padding:12px}
+
+/* адаптивная корректировка для десктоп — держим колонку, но чуть шире */
+@media(min-width:700px){
+  .frame{width:360px}
+  .hero-panel{height:260px}
+  .hero-content{margin-top:-90px}
+  .hero-title{font-size:22px}}
+
+.img{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  padding: 10px 10px;
+  }
+.imgg{
+  padding: 10px 5px;
+}
+
+@media (min-width: 768px) {
+  .heroo {
+    min-height: 420px;
+    padding-bottom: 60px;
+  }
+}
+.katalog-btn{
+  position:fixed;
+  left:50%;
+  bottom:20px;
+  transform:translateX(-50%);
+  z-index:1200;
+  color:#002;
+  background:linear-gradient(180deg,#03c0ff,#00a7e6);
+  width:min(320px,calc(100% - 40px));
+  height:56px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  box-shadow:0 8px 20px rgba(3,192,255,0.12);
+}
+
+
+.map-card{
+  padding:12px 0;
+}
+.map-card .map-link{
+  display:block;
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid rgba(0,0,0,0.12);
+  box-shadow:0 6px 20px rgba(0,0,0,0.35);
+}
+.map-card iframe{
+  width:100%;
+  height:200px; /* при необходимости увеличь до 240-300px */
+  border:0;
+  display:block;
+}
+.map-card .address{
+  color:#9aa4ad;
+  font-size:13px;
+  margin-top:8px;
+}
+@media (min-width:680px){
+  .map-card iframe{height: 160px}
+}

@@ -1,0 +1,263 @@
+:root{
+  --bg:#050607;
+  --muted:#9aa4ad;
+  --accent:#03c0ff;
+  --card:#0c1116;
+  --text:#ffffff;
+  --container-w:360px; /* базовая ширина колонки */
+  --h-padding:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter, Roboto, Arial, sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex;
+  justify-content:center;
+  padding:18px 12px;
+}
+
+/* wrap + фиксация topbar от старых правок */
+.wrap{
+  width:360px;
+  max-width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding-top:92px; /* резерв под фиксированный topbar */
+}
+
+/* topbar (синий и кликабельный) */
+.topbar{
+  position:fixed;
+  top:8px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:1400;
+  width: min(360px, calc(100% - 36px));
+  height:56px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px 14px;
+  background: linear-gradient(180deg,#03c0ff,#00a7e6);
+  color:#002;
+  border-radius:12px;
+  box-shadow:0 10px 30px rgba(3,192,255,0.12);
+  cursor:pointer;
+}
+.back{ color:#002; font-weight:800; font-size:18px; }
+.top-title{ color:#002; font-weight:800; letter-spacing:.12em; font-size:14px; }
+
+/* header */
+.header{ background:linear-gradient(180deg,#061014,#041012); border-radius:10px; padding:18px; border:1px solid rgba(255,255,255,0.02); }
+h1{ font-family: Georgia, 'Times New Roman', serif; font-size:28px; margin:0 0 8px }
+.subtitle{ color:var(--muted); font-size:13px; margin:0 }
+
+/* продукты — сетка: 2 колонки по умолчанию, 3 на >=700px */
+.products{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:14px;
+  margin-top:12px;
+  padding:0 0 8px;
+}
+@media (min-width:700px){
+  .products{ grid-template-columns: repeat(3, 1fr); }
+}
+
+/* карточка */
+.product{
+  background:linear-gradient(180deg,#0d1114,#071018);
+  border-radius:12px;
+  padding:12px;
+  border:1px solid rgba(255,255,255,0.03);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-height:260px;
+}
+
+/* image area 9:16 */
+.image-wrap{
+  width:100%;
+  aspect-ratio: 9 / 16;
+  border-radius:8px;
+  overflow:hidden;
+  position:relative;
+  background:linear-gradient(180deg,#0b1013,#071018);
+  border:1px solid rgba(255,255,255,0.02);
+}
+.image-wrap img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+}
+
+/* badge */
+.badge{
+  position:absolute;
+  right:8px;
+  top:8px;
+  background:rgba(8,32,42,0.9);
+  color:#9fdcff;
+  padding:6px 8px;
+  border-radius:6px;
+  font-size:12px;
+  border:1px solid rgba(255,255,255,0.02);
+}
+
+/* body */
+.product-body{ display:flex; flex-direction:column; gap:6px; }
+.product-title{ font-weight:700; font-size:14px; margin:0 }
+.product-desc{ color:var(--muted); font-size:12.5px; line-height:1.4; margin:0 }
+
+/* footer row */
+.card-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; }
+.price{ color:var(--accent); font-weight:800; font-size:16px }
+.btn-contact{
+  background:var(--accent);
+  color:#002;
+  padding:8px 12px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:800;
+  min-width:80px;
+  text-align:center;
+  display:inline-block;
+}
+
+/* spacer */
+.spacer{ height:100px }
+
+/* адаптив */
+@media (max-width:360px){
+  .wrap{ width:320px; padding-top:84px }
+  .product{ min-height:300px }
+}
+/* ...existing code... */
+
+/* контейнер (фиксируем базовую ширину как раньше) */
+.wrap{
+  width:360px;
+  max-width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding-top:92px; /* резерв под фиксированный topbar */
+  margin:0 auto; /* центрирование */
+  box-sizing:border-box;
+  padding-left:18px;
+  padding-right:18px;
+}
+
+/* topbar — будет точно совпадать по видимой ширине с .wrap */
+.topbar{
+  position:fixed;
+  top:8px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:1400;
+  width: min(360px, calc(100% - 36px)); /* равняется ширине wrap на большинстве экранов */
+  max-width:100%;
+  height: 56px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px 14px;
+  background: linear-gradient(180deg,#03c0ff,#00a7e6);
+  color:#002;
+  border-radius:12px;
+  box-shadow:0 10px 30px rgba(3,192,255,0.12);
+  cursor:pointer;
+  box-sizing:border-box;
+  
+}
+
+/* header — делаем так же визуально по ширине как wrap */
+.header{
+  height: 150px;
+  max-width:410px;
+  box-sizing:border-box;
+  background:linear-gradient(180deg,#061014,#041012);
+  border-radius:10px;
+  padding:18px;
+  border:1px solid rgba(255,255,255,0.02);
+  
+}
+
+/* продукты — сетка остаётся, карточки занимают всю ячейку */
+.products{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap:14px;
+  margin-top:12px;
+  padding:0 0 8px;
+  width:100%;
+  box-sizing:border-box;
+}
+@media (min-width:700px){
+  .products{ grid-template-columns: repeat(3, 1fr); }
+}
+
+/* карточка — убираем излишние отступы по бокам (уже заданы у .wrap) */
+.product{
+  background:linear-gradient(180deg,#0d1114,#071018);
+  border-radius:12px;
+  padding:12px;
+  border:1px solid rgba(255,255,255,0.03);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-height:260px;
+  box-sizing:border-box;
+}
+
+/* строка цена + кнопка — даём кнопку фикс. поведение, сумму — позволяем уменьшаться */
+.card-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:auto;
+}
+
+/* цена — уменьшенный размер, не переносится на несколько строк, при очень длинном значении сокращается */
+.price{
+  color:var(--accent);
+  font-weight:800;
+  font-size:14px;        /* чуть меньше чтобы всегда помещалась */
+  line-height:1;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:55%;         /* оставляет место под кнопку, подстрой при необходимости */
+  box-sizing:border-box;
+}
+
+/* кнопка — фиксируется, не даём ей растягиваться */
+.btn-contact{
+  flex:0 0 auto;
+  background:var(--accent);
+  color:#002;
+  padding:8px 12px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:800;
+  min-width:76px;
+  text-align:center;
+  display:inline-block;
+}
+
+/* на очень узких экранах уменьшаем цену ещё сильнее */
+@media (max-width:360px){
+  .price{ font-size:13px; max-width:60%; }
+  .wrap{ width:320px; padding-top:84px; padding-left:12px; padding-right:12px }
+  .topbar{ width: calc(100% - 24px); left:50%; transform:translateX(-50%); }
+}
